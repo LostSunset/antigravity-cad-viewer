@@ -1,0 +1,12 @@
+{
+  "name": "cad-viewer",
+  "displayName": "CAD Viewer (text-to-cad)",
+  "version": "1.0.0",
+  "description": "在 Antigravity 2.0 右側面板直接檢視本機 STEP / STL / 3MF / GLB / XBF / DXF / KiCad 3D CAD 模型（由本機 text-to-cad engine 驅動，支援對話框一鍵開啟與 MCP 自動切換）。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "在右側 CAD 檢視器開啟目前專案最新的 STEP 模型",
+    "列出目前 CAD engine 中可檢視的 3D 模型清單",
+    "切換右側 CAD 檢視器並檢視指定路徑的 .step 檔案"
+  ]
+}

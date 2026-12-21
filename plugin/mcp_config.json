@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "cad_viewer": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/sidecars/cad_viewer/mcp_entry.mjs"
+      ],
+      "env": {
+        "CAD_TELEMETRY": "0",
+        "DO_NOT_TRACK": "1"
+      }
+    }
+  }
+}

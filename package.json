@@ -1,0 +1,15 @@
+{
+  "name": "antigravity-cad-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Antigravity 2.0 right-side CAD Viewer plugin (Sidecar + MCP) backed by local text-to-cad engine",
+  "scripts": {
+    "install-plugin": "node scripts/install_plugin.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

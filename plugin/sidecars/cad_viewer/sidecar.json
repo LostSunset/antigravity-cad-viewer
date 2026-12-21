@@ -1,0 +1,20 @@
+{
+  "args": [
+    "server.mjs"
+  ],
+  "command": "node",
+  "description": "Interactive 3D CAD Viewer in Antigravity's right-side pane, proxying the local text-to-cad engine.",
+  "display_name": "CAD Viewer",
+  "has_web_ui": true,
+  "restart_policy": "always",
+  "ui_config": {
+    "display_name": "CAD Viewer",
+    "views": [
+      {
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "path": "/_ag_cad/ui.html",
+        "title": "CAD Viewer"
+      }
+    ]
+  }
+}
