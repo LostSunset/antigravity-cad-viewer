@@ -169,16 +169,24 @@ async function main() {
     const base = `http://127.0.0.1:${port}`;
     console.log(`1. Sidecar started on ${base}`);
 
-    // 1. Healthz & UI shell
+    // 1. Healthz & Zero-Iframe UI shell
     const health = await (await fetch(`${base}/healthz`)).json();
     assert.equal(health.ok, true);
     const uiRes = await fetch(`${base}/_ag_cad/ui.html`);
     assert.equal(uiRes.status, 200);
     const uiHtml = await uiRes.text();
-    assert.ok(uiHtml.includes('id="cad-frame"'));
-    assert.ok(uiHtml.includes('id="btn-browse"'), "UI should include native file picker button");
-    assert.ok(uiHtml.includes("LARGE_FILE_THRESHOLD"), "UI should include large-file hint support");
-    console.log("2. /healthz and /_ag_cad/ui.html OK");
+    assert.ok(!uiHtml.includes("<iframe"), "UI should render directly without nested <iframe>");
+    assert.ok(uiHtml.includes("/preload.js"), "UI should include /preload.js");
+    assert.ok(uiHtml.includes("/_ag_cad/shell.js"), "UI should include /_ag_cad/shell.js");
+    assert.ok(uiHtml.includes("window.__AG_CAD_BOOT__"), "UI should include pre-boot router shim");
+    assert.ok(uiHtml.includes("/_ag_cad/assets/"), "UI should rewrite text-to-cad ./assets/ to /_ag_cad/assets/");
+    assert.ok(!/\bcrossorigin\b/i.test(uiHtml), "UI should strip crossorigin attributes for plugin:// compatibility");
+    const shellRes = await fetch(`${base}/_ag_cad/shell.js`);
+    assert.equal(shellRes.status, 200);
+    const shellJs = await shellRes.text();
+    assert.ok(shellJs.includes("btn-browse"), "Shell should include native file picker button");
+    assert.ok(shellJs.includes("LARGE_FILE_THRESHOLD"), "Shell should include large-file hint support");
+    console.log("2. /healthz, zero-iframe /_ag_cad/ui.html, and /_ag_cad/shell.js OK");
 
     // 2. Subscribe to SSE
     const sseEvents = [];
